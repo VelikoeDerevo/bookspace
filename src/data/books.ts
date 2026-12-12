@@ -1,0 +1,18 @@
+export type Book = {
+  id: number; title: string; author: string; genre: string; year: number;
+  rating: number; pages: number; description: string; cover: string; color: string;
+};
+
+export const books: Book[] = [
+  { id: 1, title: 'The Midnight Library', author: 'Matt Haig', genre: 'Fiction', year: 2020, rating: 4.2, pages: 304, description: 'Between life and death there is a library, and within that library, the shelves go on forever. Every book offers a chance to try another life you could have lived.', cover: 'https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg', color: '#71816d' },
+  { id: 2, title: 'Atomic Habits', author: 'James Clear', genre: 'Self-development', year: 2018, rating: 4.4, pages: 320, description: 'A practical guide to building good habits, breaking bad ones, and making small changes that lead to remarkable results.', cover: 'https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg', color: '#d9b64c' },
+  { id: 3, title: 'Dune', author: 'Frank Herbert', genre: 'Fantasy & Sci-Fi', year: 1965, rating: 4.3, pages: 688, description: 'Set on the desert planet Arrakis, Dune is the story of Paul Atreides and a world where politics, ecology, and destiny collide.', cover: 'https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg', color: '#c58b4d' },
+  { id: 4, title: 'Educated', author: 'Tara Westover', genre: 'Biography', year: 2018, rating: 4.2, pages: 352, description: 'A memoir about a young woman who leaves her isolated family and discovers the transformative power of education.', cover: 'https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg', color: '#6f8791' },
+  { id: 5, title: 'The Silent Patient', author: 'Alex Michaelides', genre: 'Mystery', year: 2019, rating: 4.1, pages: 336, description: 'A famous painter shoots her husband and never speaks again. A criminal psychotherapist becomes obsessed with uncovering her motive.', cover: 'https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg', color: '#9b7771' },
+  { id: 6, title: 'Sapiens', author: 'Yuval Noah Harari', genre: 'Non-fiction', year: 2011, rating: 4.4, pages: 464, description: 'A sweeping exploration of how Homo sapiens came to shape the world through shared stories, cooperation, and innovation.', cover: 'https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg', color: '#a87952' },
+  { id: 7, title: 'Pride and Prejudice', author: 'Jane Austen', genre: 'Classic', year: 1813, rating: 4.3, pages: 432, description: 'Elizabeth Bennet navigates questions of manners, upbringing, morality, and marriage in Jane Austen’s much-loved novel.', cover: 'https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg', color: '#9c8b9e' },
+  { id: 8, title: 'The Design of Everyday Things', author: 'Don Norman', genre: 'Design', year: 1988, rating: 4.2, pages: 368, description: 'An influential look at how thoughtful design makes everyday objects easier to understand and use.', cover: 'https://covers.openlibrary.org/b/isbn/9780465050659-L.jpg', color: '#c36e52' },
+  { id: 9, title: 'The Hobbit', author: 'J.R.R. Tolkien', genre: 'Fantasy & Sci-Fi', year: 1937, rating: 4.3, pages: 310, description: 'Bilbo Baggins is swept into an unexpected journey with a company of dwarves to reclaim their lost treasure.', cover: 'https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg', color: '#75845e' },
+  { id: 10, title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', genre: 'Psychology', year: 2011, rating: 4.1, pages: 499, description: 'A landmark tour of the two systems that shape the way people think, judge, and make decisions.', cover: 'https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg', color: '#7e8795' },
+];
+export const genres = ['All genres', ...Array.from(new Set(books.map((book) => book.genre)))];
