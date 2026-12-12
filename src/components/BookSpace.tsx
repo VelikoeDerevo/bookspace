@@ -27,6 +27,9 @@ function BookCard({ book, saved, onSave, onOpen }: { book: Book; saved: boolean;
   );
 }
 
+
+
+
 export default function BookSpace() {
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('All genres');
@@ -35,6 +38,7 @@ export default function BookSpace() {
   const [selected, setSelected] = useState<Book | null>(null);
   const [showSaved, setShowSaved] = useState(false);
 
+
   const visibleBooks = useMemo(() => {
     let result = books.filter((book) => {
       const matchesQuery = `${book.title} ${book.author}`.toLowerCase().includes(query.toLowerCase());
@@ -42,13 +46,18 @@ export default function BookSpace() {
       const matchesSaved = !showSaved || saved.includes(book.id);
       return matchesQuery && matchesGenre && matchesSaved;
     });
+
+
     if (sort === 'title') result = [...result].sort((a, b) => a.title.localeCompare(b.title));
     if (sort === 'rating') result = [...result].sort((a, b) => b.rating - a.rating);
     if (sort === 'newest') result = [...result].sort((a, b) => b.year - a.year);
     return result;
   }, [query, genre, sort, saved, showSaved]);
 
+
   const toggleSaved = (id: number) => setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+
+
 
   return (
     <main className="min-h-screen bg-paper text-ink">
@@ -61,6 +70,8 @@ export default function BookSpace() {
           <button onClick={() => setShowSaved(!showSaved)} className={`reading-link ${showSaved ? 'active' : ''}`}><Bookmark size={16} /> <span>My reading list</span><span className="saved-count">{saved.length}</span></button>
         </div>
       </header>
+
+
 
       <section id="home" className="hero-section">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_.9fr] md:px-8 md:py-24">
@@ -92,7 +103,25 @@ export default function BookSpace() {
 
       <footer id="footer" className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-8 text-xs text-stone-500 md:flex-row md:items-center md:px-8"><a href="#home" className="text-base font-bold tracking-tight text-ink">bookspace<span className="text-moss">.</span></a><p>© 2026 BookSpace. Made for curious minds.</p><p>Digital Recommendation Library · Frontend project</p></footer>
 
-      {selected && <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close details"><X size={20} /></button><div className="modal-cover" style={{ backgroundColor: selected.color }}><img src={selected.cover} alt={`Cover of ${selected.title}`} onError={(e) => { e.currentTarget.style.display = 'none'; }} /></div><div className="modal-copy"><p className="eyebrow">{selected.genre} · {selected.year}</p><h2 id="modal-title">{selected.title}</h2><p className="text-stone-500">by {selected.author}</p><p className="modal-description">{selected.description}</p><div className="modal-meta"><span><Star size={15} fill="currentColor" /> {selected.rating} / 5</span><span>{selected.pages} pages</span></div><button onClick={() => toggleSaved(selected.id)} className="primary-button mt-7 inline-flex items-center gap-2"> <Bookmark size={16} fill={saved.includes(selected.id) ? 'currentColor' : 'none'} /> {saved.includes(selected.id) ? 'Remove from reading list' : 'Add to reading list'}</button></div></section></div>}
+      {selected && <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close details"><X size={20} /></button><div
+        className="modal-cover"
+        style={{ backgroundColor: selected.color }}
+      >
+        <div className="modal-cover-fallback">
+          <span>BOOKSPACE</span>
+          <strong>{selected.title}</strong>
+          <small>{selected.author}</small>
+        </div>
+
+        <img
+          src={selected.cover}
+          alt={`Cover of ${selected.title}`}
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+      </div>
+        <div className="modal-copy"><p className="eyebrow">{selected.genre} · {selected.year}</p><h2 id="modal-title">{selected.title}</h2><p className="text-stone-500">by {selected.author}</p><p className="modal-description">{selected.description}</p><div className="modal-meta"><span><Star size={15} fill="currentColor" /> {selected.rating} / 5</span><span>{selected.pages} pages</span></div><button onClick={() => toggleSaved(selected.id)} className="primary-button mt-7 inline-flex items-center gap-2"> <Bookmark size={16} fill={saved.includes(selected.id) ? 'currentColor' : 'none'} /> {saved.includes(selected.id) ? 'Remove from reading list' : 'Add to reading list'}</button></div></section></div>}
     </main>
   );
 }
